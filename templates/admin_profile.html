@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}Player Profile - GameHub{% endblock %}
+
+{% block content %}
+<div style="min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 3rem 0;">
+    <div class="container-gaming" style="max-width: 700px;">
+        <!-- Redesigned admin profile view with gaming card -->
+        <div class="card-gaming" style="padding: 2.5rem;">
+            <h2 style="color: var(--primary); font-weight: 900; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 2rem;"><i class="bi bi-person-vcard"></i> PLAYER DETAILS</h2>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem;">
+                <div>
+                    <p style="color: var(--text-secondary); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.25rem;"><strong>FIRST NAME</strong></p>
+                    <p style="color: var(--text-primary); font-size: 1rem;">{{ user.firstname }}</p>
+                </div>
+                <div>
+                    <p style="color: var(--text-secondary); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.25rem;"><strong>LAST NAME</strong></p>
+                    <p style="color: var(--text-primary); font-size: 1rem;">{{ user.lastname }}</p>
+                </div>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem;">
+                <div>
+                    <p style="color: var(--text-secondary); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.25rem;"><strong>MIDDLE NAME</strong></p>
+                    <p style="color: var(--text-primary); font-size: 1rem;">{{ user.middlename or 'N/A' }}</p>
+                </div>
+                <div>
+                    <p style="color: var(--text-secondary); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.25rem;"><strong>USERNAME</strong></p>
+                    <p style="color: var(--text-primary); font-size: 1rem;">{{ user.username }}</p>
+                </div>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem;">
+                <div>
+                    <p style="color: var(--text-secondary); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.25rem;"><strong>BIRTHDAY</strong></p>
+                    <p style="color: var(--text-primary); font-size: 1rem;">{{ user.birthday or 'N/A' }}</p>
+                </div>
+                <div>
+                    <p style="color: var(--text-secondary); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.25rem;"><strong>AGE</strong></p>
+                    <p style="color: var(--text-primary); font-size: 1rem;">{{ user.age or 'N/A' }}</p>
+                </div>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem; padding-bottom: 2rem; border-bottom: 1px solid var(--card-border);">
+                <div>
+                    <p style="color: var(--text-secondary); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.25rem;"><strong>CONTACT</strong></p>
+                    <p style="color: var(--text-primary); font-size: 1rem;">{{ user.contact or 'N/A' }}</p>
+                </div>
+                <div>
+                    <p style="color: var(--text-secondary); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.25rem;"><strong>EMAIL</strong></p>
+                    <p style="color: var(--text-primary); font-size: 1rem;">{{ user.email }}</p>
+                </div>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem;">
+                <div>
+                    <p style="color: var(--text-secondary); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.25rem;"><strong>STATUS</strong></p>
+                    {% if user.status == 'active' %}
+                    <span class="badge-gaming badge-gaming-success">ACTIVE</span>
+                    {% else %}
+                    <span class="badge-gaming badge-gaming-danger">INACTIVE</span>
+                    {% endif %}
+                </div>
+                <div>
+                    <p style="color: var(--text-secondary); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.25rem;"><strong>PLAYER TYPE</strong></p>
+                    {% if user.usertype == 'admin' %}
+                    <span class="badge-gaming badge-gaming-warning">ADMIN</span>
+                    {% else %}
+                    <span class="badge-gaming badge-gaming-info">PLAYER</span>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <a href="{{ url_for('admin_users') }}" class="btn btn-gaming btn-gaming-outline w-100">
+                <i class="bi bi-arrow-left"></i> BACK TO PLAYERS
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

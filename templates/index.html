@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Welcome - Gaming Platform{% endblock %}
+
+{% block content %}
+<!-- Redesigned hero section with full gaming aesthetic -->
+<div class="hero-gaming">
+    <div class="hero-gaming-content container-gaming">
+        <h1><i class="bi bi-rocket"></i> GAMEHUB</h1>
+        <p class="lead">NEXT GENERATION GAMING PLATFORM</p>
+        <p class="mb-4" style="font-size: 1.1rem; color: var(--text-secondary);">Experience Premium Gaming • Secure Authentication • Real-Time Leaderboards</p>
+        
+        <div class="d-flex gap-3 justify-content-center flex-wrap">
+            <a href="{{ url_for('login') }}" class="btn btn-gaming btn-gaming-primary">
+                <i class="bi bi-box-arrow-in-right"></i> LOGIN
+            </a>
+            <a href="{{ url_for('register') }}" class="btn btn-gaming btn-gaming-outline">
+                <i class="bi bi-person-plus"></i> REGISTER
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Updated features section with gaming cards -->
+<div style="padding: 6rem 0; background: linear-gradient(180deg, var(--dark-bg) 0%, #1a1f4b 100%);">
+    <div class="container-gaming">
+        <div style="text-align: center; margin-bottom: 4rem;">
+            <h2 style="color: var(--primary); font-size: 2.5rem; font-weight: 900; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 1rem;">CORE FEATURES</h2>
+            <p style="color: var(--text-secondary); font-size: 1.1rem;">Discover what makes GameHub the ultimate gaming platform</p>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+            <div class="card-gaming">
+                <div style="text-align: center; padding: 2.5rem;">
+                    <i class="bi bi-shield-check" style="font-size: 3rem; color: var(--primary); margin-bottom: 1rem; display: block;"></i>
+                    <h5 style="color: var(--text-primary); font-weight: 700; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 1rem;">SECURE AUTH</h5>
+                    <p style="color: var(--text-secondary); font-size: 0.95rem;">Military-grade encryption with OTP verification</p>
+                </div>
+            </div>
+            
+            <div class="card-gaming">
+                <div style="text-align: center; padding: 2.5rem;">
+                    <i class="bi bi-controller" style="font-size: 3rem; color: var(--secondary); margin-bottom: 1rem; display: block;"></i>
+                    <h5 style="color: var(--text-primary); font-weight: 700; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 1rem;">RETRO GAMES</h5>
+                    <p style="color: var(--text-secondary); font-size: 0.95rem;">Classic arcade games with modern leaderboards</p>
+                </div>
+            </div>
+            
+            <div class="card-gaming">
+                <div style="text-align: center; padding: 2.5rem;">
+                    <i class="bi bi-graph-up" style="font-size: 3rem; color: var(--accent); margin-bottom: 1rem; display: block;"></i>
+                    <h5 style="color: var(--text-primary); font-weight: 700; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 1rem;">RANKINGS</h5>
+                    <p style="color: var(--text-secondary); font-size: 0.95rem;">Real-time leaderboards and competitive scoring</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

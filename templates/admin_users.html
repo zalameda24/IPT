@@ -1,0 +1,255 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Players - GameHub{% endblock %}
+
+{% block content %}
+<div style="padding: 3rem 0;">
+    <div class="container-gaming">
+        <!-- Redesigned user management with gaming table style -->
+        <h1 style="color: var(--primary); font-weight: 900; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 2rem;"><i class="bi bi-people"></i> PLAYER MANAGEMENT</h1>
+        
+        <!-- Alert Container -->
+        <div id="alertContainer" style="margin-bottom: 2rem;"></div>
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem;">
+            <a href="{{ url_for('add_user') }}" class="btn btn-gaming btn-gaming-primary">
+                <i class="bi bi-person-plus"></i> ADD NEW PLAYER
+            </a>
+            <form method="GET" style="display: flex; gap: 0.5rem;">
+                <input type="text" class="form-control-gaming flex-grow-1" name="search" placeholder="Search players..." value="{{ search }}">
+                <button type="submit" class="btn btn-gaming btn-gaming-primary">
+                    <i class="bi bi-search"></i>
+                </button>
+            </form>
+        </div>
+        
+        <div style="overflow-x: auto; border-radius: 12px; border: 1px solid var(--card-border);">
+            <table class="table-gaming">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>USERNAME</th>
+                        <th>NAME</th>
+                        <th>EMAIL</th>
+                        <th>CONTACT</th>
+                        <th>STATUS</th>
+                        <th>TYPE</th>
+                        <th>ACTIONS</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for user in users %}
+                    <tr>
+                        <td>#{{ user.id }}</td>
+                        <td><strong style="color: var(--primary);">{{ user.username }}</strong></td>
+                        <td>{{ user.firstname }} {{ user.lastname }}</td>
+                        <td>{{ user.email }}</td>
+                        <td>{{ user.contact if user.contact else 'N/A' }}</td>
+                        <td>
+                            {% if user.status == 'active' %}
+                            <span class="badge-gaming badge-gaming-success">ACTIVE</span>
+                            {% else %}
+                            <span class="badge-gaming badge-gaming-danger">INACTIVE</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if user.usertype == 'admin' %}
+                            <span class="badge-gaming badge-gaming-warning">ADMIN</span>
+                            {% else %}
+                            <span class="badge-gaming badge-gaming-info">PLAYER</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <a href="{{ url_for('admin_profile', user_id=user.id) }}" class="btn btn-gaming btn-gaming-outline" style="padding: 5px 10px; font-size: 0.8rem; margin-right: 0.25rem;">
+                                <i class="bi bi-eye"></i>
+                            </a>
+                            <button class="btn btn-gaming btn-gaming-outline" style="padding: 5px 10px; font-size: 0.8rem; margin-right: 0.25rem; background: rgba(139, 92, 246, 0.2); border-color: var(--secondary); color: var(--secondary);" onclick="editUser({{ user.id }})" type="button">
+                                <i class="bi bi-pencil"></i>
+                            </button>
+                            <button class="btn btn-gaming btn-gaming-outline" style="padding: 5px 10px; font-size: 0.8rem; background: rgba(239, 68, 68, 0.2); border-color: #ef4444; color: #ef4444;" onclick="deleteUser({{ user.id }})" type="button">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="8" style="text-align: center; padding: 2rem; color: var(--text-secondary);">NO PLAYERS FOUND</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Modal with gaming styling and proper form handling -->
+<div class="modal fade" id="editUserModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content-gaming">
+            <div class="modal-header-gaming">
+                <h5 class="modal-title">EDIT PLAYER</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" style="filter: invert(1);"></button>
+            </div>
+            <div class="modal-body-gaming">
+                <!-- Added error display in modal -->
+                <div id="modalError" style="display: none; padding: 1rem; margin-bottom: 1rem; background: rgba(239, 68, 68, 0.2); border: 1px solid #ef4444; border-radius: 8px; color: #ef4444;"></div>
+                
+                <form id="editUserForm" style="display: flex; flex-direction: column; gap: 1rem;">
+                    <div>
+                        <label class="form-label-gaming">FIRST NAME</label>
+                        <input type="text" class="form-control-gaming w-100" id="editFirstname" required>
+                    </div>
+                    <div>
+                        <label class="form-label-gaming">MIDDLE NAME</label>
+                        <input type="text" class="form-control-gaming w-100" id="editMiddlename">
+                    </div>
+                    <div>
+                        <label class="form-label-gaming">LAST NAME</label>
+                        <input type="text" class="form-control-gaming w-100" id="editLastname" required>
+                    </div>
+                    <div>
+                        <label class="form-label-gaming">EMAIL</label>
+                        <input type="email" class="form-control-gaming w-100" id="editEmail" required>
+                    </div>
+                    <div>
+                        <label class="form-label-gaming">CONTACT</label>
+                        <input type="tel" class="form-control-gaming w-100" id="editContact">
+                    </div>
+                    <div>
+                        <label class="form-label-gaming">BIRTHDAY</label>
+                        <input type="date" class="form-control-gaming w-100" id="editBirthday">
+                    </div>
+                    <div>
+                        <label class="form-label-gaming">STATUS</label>
+                        <select class="form-select-gaming w-100" id="editStatus" required>
+                            <option value="active">ACTIVE</option>
+                            <option value="inactive">INACTIVE</option>
+                        </select>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 0.75rem;">
+                        <input type="checkbox" class="form-check-input" id="editGameEnabled" style="border-color: var(--primary); accent-color: var(--primary); cursor: pointer; width: 18px; height: 18px;">
+                        <label class="form-label-gaming" style="margin: 0; cursor: pointer;">ENABLE GAME ACCESS</label>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer-gaming">
+                <button type="button" class="btn btn-gaming btn-gaming-outline" data-bs-dismiss="modal">CLOSE</button>
+                <button type="button" class="btn btn-gaming btn-gaming-primary" onclick="saveUserChanges()">SAVE CHANGES</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+let currentEditUserId = null;
+
+function showAlert(message, type) {
+    const alertContainer = document.getElementById('alertContainer');
+    const alertClass = type === 'success' ? 'badge-gaming-success' : 'badge-gaming-danger';
+    alertContainer.innerHTML = `<div class="alert alert-gaming alert-gaming-${type}" style="display: flex; align-items: center; gap: 0.5rem;">
+        <i class="bi ${type === 'success' ? 'bi-check-circle' : 'bi-exclamation-circle'}"></i>
+        <span>${message}</span>
+    </div>`;
+    
+    // Auto-hide after 4 seconds
+    setTimeout(() => {
+        alertContainer.innerHTML = '';
+    }, 4000);
+}
+
+function editUser(userId) {
+    currentEditUserId = userId;
+    document.getElementById('modalError').style.display = 'none';
+    
+    fetch(`/api/user/${userId}`)
+        .then(response => {
+            if (!response.ok) throw new Error('Failed to load user');
+            return response.json();
+        })
+        .then(user => {
+            console.log("[v0] User loaded:", user);
+            document.getElementById('editFirstname').value = user.firstname || '';
+            document.getElementById('editMiddlename').value = user.middlename || '';
+            document.getElementById('editLastname').value = user.lastname || '';
+            document.getElementById('editEmail').value = user.email || '';
+            document.getElementById('editContact').value = user.contact || '';
+            document.getElementById('editBirthday').value = user.birthday || '';
+            document.getElementById('editStatus').value = user.status || 'active';
+            document.getElementById('editGameEnabled').checked = user.game_enabled ? true : false;
+            new bootstrap.Modal(document.getElementById('editUserModal')).show();
+        })
+        .catch(error => {
+            console.error("[v0] Error loading user:", error);
+            document.getElementById('modalError').style.display = 'block';
+            document.getElementById('modalError').innerText = 'Error loading user data: ' + error.message;
+        });
+}
+
+function saveUserChanges() {
+    const firstname = document.getElementById('editFirstname').value.trim();
+    const lastname = document.getElementById('editLastname').value.trim();
+    const email = document.getElementById('editEmail').value.trim();
+    
+    if (!firstname || !lastname || !email) {
+        document.getElementById('modalError').style.display = 'block';
+        document.getElementById('modalError').innerText = 'Please fill in all required fields (First Name, Last Name, Email)';
+        return;
+    }
+    
+    const data = {
+        firstname: firstname,
+        middlename: document.getElementById('editMiddlename').value.trim(),
+        lastname: lastname,
+        email: email,
+        contact: document.getElementById('editContact').value.trim(),
+        birthday: document.getElementById('editBirthday').value || null,
+        status: document.getElementById('editStatus').value,
+        game_enabled: document.getElementById('editGameEnabled').checked
+    };
+    
+    console.log("[v0] Saving user data:", data);
+    
+    fetch(`/api/user/${currentEditUserId}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+    })
+    .then(response => {
+        console.log("[v0] Response status:", response.status);
+        return response.json().then(data => ({ status: response.status, data }));
+    })
+    .then(({ status, data }) => {
+        if (status === 200) {
+            bootstrap.Modal.getInstance(document.getElementById('editUserModal')).hide();
+            showAlert('Player updated successfully!', 'success');
+            setTimeout(() => location.reload(), 1500);
+        } else {
+            document.getElementById('modalError').style.display = 'block';
+            document.getElementById('modalError').innerText = data.error || 'Failed to update user';
+        }
+    })
+    .catch(error => {
+        console.error("[v0] Error:", error);
+        document.getElementById('modalError').style.display = 'block';
+        document.getElementById('modalError').innerText = 'Error updating user: ' + error.message;
+    });
+}
+
+function deleteUser(userId) {
+    if (confirm('Are you sure you want to delete this player? This action cannot be undone.')) {
+        fetch(`/api/user/${userId}`, { method: 'DELETE' })
+            .then(response => response.json())
+            .then(result => {
+                showAlert('Player deleted successfully!', 'success');
+                setTimeout(() => location.reload(), 1500);
+            })
+            .catch(error => {
+                showAlert('Error deleting player: ' + error.message, 'danger');
+            });
+    }
+}
+</script>
+{% endblock %}

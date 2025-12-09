@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard - GameHub{% endblock %}
+
+{% block content %}
+<div style="padding: 3rem 0;">
+    <div class="container-gaming">
+        <!-- Redesigned admin dashboard with gaming stat cards -->
+        <h1 style="color: var(--primary); font-weight: 900; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 3rem;"><i class="bi bi-shield-lock"></i> ADMIN CONTROL PANEL</h1>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; margin-bottom: 3rem;">
+            <div class="stat-card">
+                <i class="bi bi-people-fill stat-icon"></i>
+                <div class="stat-number">{{ user_count }}</div>
+                <div class="stat-label">Total Players</div>
+            </div>
+            
+            <div class="stat-card">
+                <i class="bi bi-check-circle-fill stat-icon"></i>
+                <div class="stat-number">{{ active_users }}</div>
+                <div class="stat-label">Active Players</div>
+            </div>
+            
+            <div class="stat-card">
+                <a href="{{ url_for('add_user') }}" style="text-decoration: none; color: inherit;">
+                    <i class="bi bi-person-plus-fill stat-icon"></i>
+                    <div class="stat-number" style="cursor: pointer;">+</div>
+                    <div class="stat-label">Add Player</div>
+                </a>
+            </div>
+            
+            <div class="stat-card">
+                <a href="{{ url_for('admin_users') }}" style="text-decoration: none; color: inherit;">
+                    <i class="bi bi-sliders stat-icon"></i>
+                    <div class="stat-number" style="font-size: 2rem;">⚙</div>
+                    <div class="stat-label">Manage</div>
+                </a>
+            </div>
+        </div>
+        
+        <div class="card-gaming">
+            <div class="card-gaming-header">
+                <h4 style="color: var(--primary); text-transform: uppercase; letter-spacing: 2px; margin: 0;"><i class="bi bi-info-circle"></i> SYSTEM OVERVIEW</h4>
+            </div>
+            <div class="card-gaming-body">
+                <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">Welcome to the GameHub Admin Control Panel. Manage players, monitor systems, and control game access across the platform.</p>
+                
+                <h5 style="color: var(--text-primary); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 1rem; margin-top: 2rem;"><i class="bi bi-lightning"></i> Quick Actions</h5>
+                <ul style="list-style: none; padding: 0;">
+                    <li style="margin-bottom: 0.8rem;">
+                        <a href="{{ url_for('admin_users') }}" style="color: var(--primary); text-decoration: none; font-weight: 600; display: flex; align-items: center; gap: 0.5rem;">
+                            <i class="bi bi-arrow-right-circle"></i> View All Players
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('add_user') }}" style="color: var(--primary); text-decoration: none; font-weight: 600; display: flex; align-items: center; gap: 0.5rem;">
+                            <i class="bi bi-arrow-right-circle"></i> Add New Player
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

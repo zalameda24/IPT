@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Verify Email - GameHub{% endblock %}
+
+{% block content %}
+<div style="min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 2rem 0;">
+    <div class="container-gaming" style="max-width: 450px;">
+        <!-- Redesigned OTP verification with gaming aesthetic -->
+        <div class="card-gaming" style="padding: 2.5rem; text-align: center;">
+            <i class="bi bi-shield-check" style="font-size: 3rem; color: var(--primary); margin-bottom: 1rem; display: block;"></i>
+            <h2 style="color: var(--primary); font-weight: 900; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 0.5rem;">VERIFY EMAIL</h2>
+            <p style="color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 2rem;">Enter the 6-digit code sent to your email</p>
+            
+            <form method="POST">
+                <div class="mb-3">
+                    <label for="otp" class="form-label-gaming">OTP CODE</label>
+                    <input type="text" class="form-control-gaming w-100 text-center" id="otp" name="otp" placeholder="000000" maxlength="6" required style="font-size: 1.5rem; letter-spacing: 10px; display: block;">
+                </div>
+                
+                <button type="submit" class="btn btn-gaming btn-gaming-primary w-100">
+                    <i class="bi bi-check-circle"></i> VERIFY
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

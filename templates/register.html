@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}Register - GameHub{% endblock %}
+
+{% block content %}
+<div style="min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 2rem 0;">
+    <div class="container-gaming" style="max-width: 600px;">
+        <!-- Redesigned register form with gaming styling -->
+        <div class="card-gaming" style="padding: 2.5rem;">
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <i class="bi bi-person-plus-fill" style="font-size: 2.5rem; color: var(--secondary); margin-bottom: 1rem; display: block;"></i>
+                <h2 style="color: var(--primary); font-weight: 900; text-transform: uppercase; letter-spacing: 3px;">CREATE ACCOUNT</h2>
+            </div>
+            
+            <form method="POST">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem;">
+                    <div>
+                        <label for="firstname" class="form-label-gaming">FIRST NAME *</label>
+                        <input type="text" class="form-control-gaming w-100" id="firstname" name="firstname" required style="display: block;">
+                    </div>
+                    <div>
+                        <label for="lastname" class="form-label-gaming">LAST NAME *</label>
+                        <input type="text" class="form-control-gaming w-100" id="lastname" name="lastname" required style="display: block;">
+                    </div>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="middlename" class="form-label-gaming">MIDDLE NAME</label>
+                    <input type="text" class="form-control-gaming w-100" id="middlename" name="middlename" style="display: block;">
+                </div>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem;">
+                    <div>
+                        <label for="birthday" class="form-label-gaming">BIRTHDAY</label>
+                        <input type="date" class="form-control-gaming w-100" id="birthday" name="birthday" style="display: block;">
+                    </div>
+                    <div>
+                        <label for="contact" class="form-label-gaming">CONTACT</label>
+                        <input type="tel" class="form-control-gaming w-100" id="contact" name="contact" style="display: block;">
+                    </div>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="email" class="form-label-gaming">EMAIL *</label>
+                    <input type="email" class="form-control-gaming w-100" id="email" name="email" required style="display: block;">
+                </div>
+                
+                <div class="mb-3">
+                    <label for="username" class="form-label-gaming">USERNAME *</label>
+                    <input type="text" class="form-control-gaming w-100" id="username" name="username" required style="display: block;">
+                </div>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 2rem;">
+                    <div>
+                        <label for="password" class="form-label-gaming">PASSWORD *</label>
+                        <input type="password" class="form-control-gaming w-100" id="password" name="password" required style="display: block;">
+                        <small style="color: var(--text-secondary);">Min 6 chars</small>
+                    </div>
+                    <div>
+                        <label for="confirm_password" class="form-label-gaming">CONFIRM *</label>
+                        <input type="password" class="form-control-gaming w-100" id="confirm_password" name="confirm_password" required style="display: block;">
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-gaming btn-gaming-primary w-100 mb-3">
+                    <i class="bi bi-check-circle"></i> CREATE ACCOUNT
+                </button>
+            </form>
+            
+            <div style="text-align: center; padding-top: 1.5rem; border-top: 1px solid var(--card-border);">
+                <p style="color: var(--text-secondary); font-size: 0.9rem;">Already have an account? <a href="{{ url_for('login') }}" style="color: var(--primary); text-decoration: none; font-weight: 600;">LOGIN HERE</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

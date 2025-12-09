@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Login - GameHub{% endblock %}
+
+{% block content %}
+<div style="min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 2rem 0;">
+    <div class="container-gaming" style="max-width: 500px;">
+        <!-- Redesigned login card with gaming glassmorphism -->
+        <div class="card-gaming" style="padding: 2.5rem;">
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <i class="bi bi-lock-fill" style="font-size: 2.5rem; color: var(--primary); margin-bottom: 1rem; display: block;"></i>
+                <h2 style="color: var(--primary); font-weight: 900; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 0.5rem;">LOGIN</h2>
+                <p style="color: var(--text-secondary); font-size: 0.9rem;">ACCESS YOUR GAMING ACCOUNT</p>
+            </div>
+            
+            <form method="POST">
+                <div class="mb-4">
+                    <label for="username" class="form-label-gaming">USERNAME</label>
+                    <input type="text" class="form-control-gaming w-100" id="username" name="username" required style="display: block;">
+                </div>
+                
+                <div class="mb-4">
+                    <label for="password" class="form-label-gaming">PASSWORD</label>
+                    <input type="password" class="form-control-gaming w-100" id="password" name="password" required style="display: block;">
+                </div>
+                
+                <button type="submit" class="btn btn-gaming btn-gaming-primary w-100 mb-3">
+                    <i class="bi bi-box-arrow-in-right"></i> LOGIN NOW
+                </button>
+            </form>
+            
+            <div style="text-align: center; padding-top: 1.5rem; border-top: 1px solid var(--card-border);">
+                <p style="color: var(--text-secondary); font-size: 0.9rem;">No account yet? <a href="{{ url_for('register') }}" style="color: var(--primary); text-decoration: none; font-weight: 600;">REGISTER HERE</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}Profile - GameHub{% endblock %}
+
+{% block content %}
+<div style="min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 3rem 0;">
+    <div class="container-gaming" style="max-width: 700px;">
+        <!-- Redesigned profile form with gaming card -->
+        <div class="card-gaming" style="padding: 2.5rem;">
+            <h2 style="color: var(--primary); font-weight: 900; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 2rem;"><i class="bi bi-person-vcard"></i> PLAYER PROFILE</h2>
+            
+            <form method="POST">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem;">
+                    <div>
+                        <label for="firstname" class="form-label-gaming">FIRST NAME *</label>
+                        <input type="text" class="form-control-gaming w-100" id="firstname" name="firstname" value="{{ user.firstname }}" required style="display: block;">
+                    </div>
+                    <div>
+                        <label for="lastname" class="form-label-gaming">LAST NAME *</label>
+                        <input type="text" class="form-control-gaming w-100" id="lastname" name="lastname" value="{{ user.lastname }}" required style="display: block;">
+                    </div>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="middlename" class="form-label-gaming">MIDDLE NAME</label>
+                    <input type="text" class="form-control-gaming w-100" id="middlename" name="middlename" value="{{ user.middlename or '' }}" style="display: block;">
+                </div>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem;">
+                    <div>
+                        <label for="birthday" class="form-label-gaming">BIRTHDAY</label>
+                        <input type="date" class="form-control-gaming w-100" id="birthday" name="birthday" value="{{ user.birthday or '' }}" style="display: block;">
+                    </div>
+                    <div>
+                        <label for="age" class="form-label-gaming">AGE</label>
+                        <input type="number" class="form-control-gaming w-100" id="age" value="{{ user.age or '' }}" readonly style="display: block;">
+                    </div>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="contact" class="form-label-gaming">CONTACT NUMBER *</label>
+                    <input type="tel" class="form-control-gaming w-100" id="contact" name="contact" value="{{ user.contact or '' }}" required style="display: block;">
+                </div>
+                
+                <div class="mb-3">
+                    <label for="email" class="form-label-gaming">EMAIL</label>
+                    <input type="email" class="form-control-gaming w-100" id="email" value="{{ user.email }}" readonly style="display: block; opacity: 0.7;">
+                </div>
+                
+                <div class="mb-4">
+                    <label for="username" class="form-label-gaming">USERNAME</label>
+                    <input type="text" class="form-control-gaming w-100" id="username" value="{{ user.username }}" readonly style="display: block; opacity: 0.7;">
+                </div>
+                
+                <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                    <button type="submit" class="btn btn-gaming btn-gaming-primary">
+                        <i class="bi bi-check-circle"></i> UPDATE PROFILE
+                    </button>
+                    <a href="{{ url_for('user_dashboard') }}" class="btn btn-gaming btn-gaming-outline">
+                        <i class="bi bi-arrow-left"></i> BACK
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
