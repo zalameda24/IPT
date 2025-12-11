@@ -5,7 +5,7 @@
 {% block content %}
 <div style="padding: 3rem 0;">
     <div class="container-gaming">
-        <!-- Redesigned user dashboard with gaming grid layout -->
+        <!-- Added leaderboard link in navbar section -->
         <h1 style="color: var(--primary); font-weight: 900; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 3rem;"><i class="bi bi-speedometer2"></i> PLAYER DASHBOARD</h1>
         
         <div style="display: grid; grid-template-columns: 300px 1fr; gap: 2rem; margin-bottom: 3rem;">
@@ -18,6 +18,10 @@
                 <div class="profile-username">@{{ user.username }}</div>
                 <a href="{{ url_for('profile') }}" class="btn btn-gaming btn-gaming-primary w-100">
                     <i class="bi bi-pencil"></i> EDIT PROFILE
+                </a>
+                <!-- Added leaderboard button in profile section -->
+                <a href="{{ url_for('leaderboard') }}" class="btn btn-gaming btn-gaming-secondary w-100" style="margin-top: 0.5rem;">
+                    <i class="bi bi-trophy-fill"></i> LEADERBOARD
                 </a>
             </div>
             
@@ -58,7 +62,7 @@
                     {% if game.enabled %}
                     <div style="display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap;">
                         <span class="badge-gaming badge-gaming-success">ACTIVE</span>
-                        <a href="" class="btn btn-gaming btn-gaming-primary" style="padding: 8px 20px; font-size: 0.85rem;">
+                        <a href="{{ url_for('play_game') }}" class="btn btn-gaming btn-gaming-primary" style="padding: 8px 20px; font-size: 0.85rem;">
                             <i class="bi bi-play-fill"></i> PLAY
                         </a>
                     </div>

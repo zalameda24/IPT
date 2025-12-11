@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}Game Leaderboard - GameHub{% endblock %}
+
+{% block content %}
+<div style="padding: 3rem 0;">
+    <div class="container-gaming">
+        <h1 style="color: var(--primary); font-weight: 900; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 1rem; text-align: center;">
+            <i class="bi bi-trophy-fill"></i> LEADERBOARD
+        </h1>
+        <p style="color: var(--text-secondary); text-align: center; margin-bottom: 3rem; font-size: 0.95rem;">
+            TOP PLAYERS - COMPETE AND CLIMB THE RANKS
+        </p>
+        
+        {% if leaders %}
+        <div class="card-gaming" style="overflow: hidden;">
+            <div style="overflow-x: auto;">
+                <table style="width: 100%; border-collapse: collapse;">
+                    <thead>
+                        <tr style="background: var(--secondary); color: var(--background);">
+                            <th style="padding: 1rem; text-align: center; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 1px; font-weight: 700;">RANK</th>
+                            <th style="padding: 1rem; text-align: left; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 1px; font-weight: 700;">PLAYER</th>
+                            <th style="padding: 1rem; text-align: center; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 1px; font-weight: 700; color: #ffff00;">SCORE</th>
+                            <th style="padding: 1rem; text-align: center; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 1px; font-weight: 700; color: #00ff00;">LEVEL</th>
+                            <th style="padding: 1rem; text-align: center; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 1px; font-weight: 700; color: #ffa500;">COINS</th>
+                            <th style="padding: 1rem; text-align: center; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 1px; font-weight: 700; color: #00ff88;">GAMES</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for rank, leader in leaders|list %}
+                        <tr style="border-bottom: 1px solid var(--secondary); transition: all 0.3s ease;">
+                            <td style="padding: 1rem; text-align: center; color: var(--text-primary); font-weight: bold; font-size: 1.1rem;">
+                                {% if rank == 1 %}
+                                    <span style="color: #ffd700; font-size: 1.3rem;">🥇</span> #{{ rank }}
+                                {% elif rank == 2 %}
+                                    <span style="color: #c0c0c0; font-size: 1.3rem;">🥈</span> #{{ rank }}
+                                {% elif rank == 3 %}
+                                    <span style="color: #cd7f32; font-size: 1.3rem;">🥉</span> #{{ rank }}
+                                {% else %}
+                                    #{{ rank }}
+                                {% endif %}
+                            </td>
+                            <td style="padding: 1rem; color: var(--text-primary); font-weight: 600;">
+                                {{ leader.firstname }} ({{ leader.username }})
+                            </td>
+                            <td style="padding: 1rem; text-align: center; color: #ffff00; font-weight: bold; font-size: 1.05rem;">
+                                {{ leader.highest_score|default(0) }}
+                            </td>
+                            <td style="padding: 1rem; text-align: center; color: #00ff00; font-weight: bold; font-size: 1.05rem;">
+                                {{ leader.highest_level|default(1) }}
+                            </td>
+                            <td style="padding: 1rem; text-align: center; color: #ffa500; font-weight: bold; font-size: 1.05rem;">
+                                {{ leader.total_coins|default(0) }}
+                            </td>
+                            <td style="padding: 1rem; text-align: center; color: #00ff88; font-weight: bold; font-size: 1.05rem;">
+                                {{ leader.total_games_played|default(0) }}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        {% else %}
+        <div class="card-gaming" style="text-align: center; padding: 3rem;">
+            <i class="bi bi-inbox" style="font-size: 3rem; color: var(--primary); margin-bottom: 1rem; display: block;"></i>
+            <p style="color: var(--text-secondary); font-size: 1.1rem;">NO SCORES YET - BE THE FIRST TO PLAY!</p>
+                        <a href="{{ url_for('play_game') }}" class="btn btn-gaming btn-gaming-primary" style="padding: 8px 20px; font-size: 0.85rem;">
+                <i class="bi bi-play-fill"></i> PLAY NOW
+            </a>
+        </div>
+        {% endif %}
+        
+        <div style="text-align: center; margin-top: 2rem;">
+            <a href="{{ url_for('user_dashboard') }}" class="btn btn-gaming btn-gaming-primary" style="padding: 10px 30px;">
+                <i class="bi bi-arrow-left"></i> BACK TO DASHBOARD
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

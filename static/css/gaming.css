@@ -269,11 +269,11 @@ body {
 
 .form-control-gaming:focus,
 .form-select-gaming:focus {
-  background: rgba(0, 212, 255, 0.1);
+  background: rgba(0, 212, 255, 0.15);
   border-color: var(--primary);
-  box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
-  color: var(--text-primary);
+  box-shadow: 0 0 25px rgba(0, 212, 255, 0.4), inset 0 0 10px rgba(0, 212, 255, 0.1);
   outline: none;
+  color: var(--text-primary);
 }
 
 .form-control-gaming::placeholder {
@@ -568,40 +568,142 @@ body {
    ================================================ */
 
 /* Enhanced modal styling for better UX */
+/* Gaming Modal - Clean Dark Theme */
 .modal-content-gaming {
-  background: var(--card-bg);
-  border: 1px solid var(--card-border);
-  border-radius: 12px;
-  backdrop-filter: blur(10px);
-  box-shadow: 0 20px 60px rgba(0, 212, 255, 0.2);
+  background: #1e1e2e; /* Dark slate blue-gray */
+  border: 2px solid #3b82f6; /* Bright blue border */
+  border-radius: 16px;
+  backdrop-filter: blur(20px);
+  box-shadow: 
+    0 25px 60px rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(59, 130, 246, 0.1);
+  animation: modalSlideIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  overflow: hidden;
+}
+
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
 }
 
 .modal-header-gaming {
-  border-bottom: 1px solid var(--card-border);
-  background: linear-gradient(90deg, rgba(0, 212, 255, 0.05) 0%, transparent 100%);
-  padding: 1.5rem;
+  border-bottom: 2px solid #334155; /* Dark gray border */
+  background: #1a1a2e; /* Darker slate */
+  padding: 1.75rem;
+  border-radius: 14px 14px 0 0;
 }
 
 .modal-header-gaming h5 {
-  color: var(--primary);
+  color: #3b82f6; /* Bright blue text */
   text-transform: uppercase;
   letter-spacing: 2px;
-  font-weight: 700;
+  font-weight: 800;
   margin: 0;
+  font-size: 1.25rem;
 }
 
 .modal-body-gaming {
-  color: var(--text-primary);
-  padding: 1.5rem;
+  color: #e2e8f0; /* Light gray text */
+  padding: 2rem;
+  background: #1e1e2e; /* Same as modal background */
 }
 
 .modal-footer-gaming {
-  border-top: 1px solid var(--card-border);
-  background: linear-gradient(90deg, transparent 0%, rgba(0, 212, 255, 0.05) 100%);
-  padding: 1rem 1.5rem;
+  border-top: 2px solid #334155; /* Dark gray border */
+  background: #1a1a2e; /* Darker slate */
+  padding: 1.5rem 2rem;
   display: flex;
-  gap: 0.75rem;
+  gap: 1rem;
   justify-content: flex-end;
+  border-radius: 0 0 14px 14px;
+}
+
+/* Update form labels to match */
+.form-label-gaming {
+  color: #94a3b8; /* Muted blue-gray */
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  margin-bottom: 0.5rem;
+}
+
+/* Update form inputs */
+.form-control-gaming {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid #475569; /* Medium gray border */
+  color: #f8fafc; /* Very light gray text */
+  border-radius: 8px;
+  padding: 10px 15px;
+  transition: all 0.3s ease;
+}
+
+.form-control-gaming:focus {
+  background: rgba(59, 130, 246, 0.1); /* Blue focus */
+  border-color: #3b82f6; /* Blue border */
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+  color: #f8fafc;
+}
+
+/* Update select */
+.form-select-gaming {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid #475569;
+  color: #f8fafc;
+  border-radius: 8px;
+  padding: 10px 15px;
+}
+
+.form-select-gaming:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* Update toggle/checkbox */
+.form-check-input:checked {
+  background-color: #3b82f6; /* Blue when checked */
+  border-color: #3b82f6;
+}
+
+/* Update buttons */
+.btn-gaming-primary {
+  background: #3b82f6; /* Solid blue */
+  color: white;
+  border-color: #3b82f6;
+}
+
+.btn-gaming-primary:hover {
+  background: #2563eb; /* Darker blue */
+  border-color: #2563eb;
+}
+
+.btn-gaming-outline {
+  background: transparent;
+  color: #94a3b8; /* Muted text */
+  border-color: #475569; /* Gray border */
+}
+
+.btn-gaming-outline:hover {
+  background: #334155; /* Dark gray */
+  color: #f8fafc; /* Light text */
+  border-color: #64748b; /* Lighter gray */
+}
+
+/* Update close button */
+.btn-close-white {
+  filter: invert(1) brightness(2);
+}
+
+/* Enhanced button styling in modal */
+.modal-footer-gaming .btn-gaming {
+  flex: 0 1 auto;
+  min-width: 140px;
 }
 
 /* ================================================
@@ -624,4 +726,24 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   background: var(--secondary);
   box-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+}
+
+/* Form enhancements */
+.form-control-gaming:focus,
+.form-select-gaming:focus {
+  background: rgba(0, 212, 255, 0.15);
+  border-color: var(--primary);
+  box-shadow: 0 0 25px rgba(0, 212, 255, 0.4), inset 0 0 10px rgba(0, 212, 255, 0.1);
+  outline: none;
+}
+
+.btn-close-white {
+  filter: invert(1) brightness(1.2);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-close-white:hover,
+.btn-close-white:focus {
+  filter: invert(1) brightness(1.5);
 }

@@ -26,8 +26,8 @@ db_config = {
 # Email Configuration (Change these to your email settings)
 SMTP_SERVER = 'smtp.gmail.com'
 SMTP_PORT = 587
-SENDER_EMAIL = 'johnrevzalameda@gmail.com'
-SENDER_PASSWORD = 'cjjf xurx hsfy atad'
+SENDER_EMAIL = 'your-email@gmail.com'
+SENDER_PASSWORD = 'your-app-password'
 
 def get_db_connection():
     """Create and return a database connection"""
@@ -393,7 +393,13 @@ def manage_user(user_id):
         elif request.method == 'PUT':
             data = request.get_json()
             
+            # Handle game_enabled as boolean/integer properly
             game_enabled = 1 if data.get('game_enabled') else 0
+            
+            # Handle null values for optional fields properly
+            birthday = data.get('birthday') if data.get('birthday') else None
+            middlename = data.get('middlename', '') or ''
+            contact = data.get('contact', '') or ''
             
             cursor.execute('''
                 UPDATE users SET
@@ -402,12 +408,12 @@ def manage_user(user_id):
                 status = %s, game_enabled = %s
                 WHERE id = %s
             ''', (
-                data.get('firstname', ''),
-                data.get('middlename', ''),
-                data.get('lastname', ''),
-                data.get('birthday') or None,
-                data.get('contact', ''),
-                data.get('email', ''),
+                data.get('firstname', '').strip(),
+                middlename.strip(),
+                data.get('lastname', '').strip(),
+                birthday,
+                contact.strip(),
+                data.get('email', '').strip(),
                 data.get('status', 'active'),
                 game_enabled,
                 user_id
@@ -564,7 +570,7 @@ def add_user():
 @app.route('/play-game')
 @login_required
 def play_game():
-    """Launch the retro game"""
+    """Launch the retro platformer game"""
     if session['usertype'] != 'user':
         flash('Only regular users can play games', 'danger')
         return redirect(url_for('user_dashboard'))
@@ -583,11 +589,16 @@ def play_game():
             flash('Games are disabled for your account', 'danger')
             return redirect(url_for('user_dashboard'))
         
-        from game.retro_game import RetroGame
+        from game.retro_platformer import RetroGame
         import tkinter as tk
         
+        user_data = {
+            'user_id': session['user_id'],
+            'username': session['username']
+        }
+        
         root = tk.Tk()
-        game = RetroGame(root)
+        game = RetroGame(root, user_data)
         root.mainloop()
         
         flash('Game session ended', 'info')
@@ -596,6 +607,153 @@ def play_game():
     except Exception as e:
         flash(f'Error launching game: {str(e)}', 'danger')
         return redirect(url_for('user_dashboard'))
+    finally:
+        cursor.close()
+        conn.close()
+
+@app.route('/leaderboard')
+@login_required
+def leaderboard():
+    """Display game leaderboard"""
+    conn = get_db_connection()
+    if conn is None:
+        flash('Database connection error', 'danger')
+        return render_template('leaderboard.html', leaders=[])
+    
+    cursor = conn.cursor(dictionary=True)
+    try:
+        cursor.execute('''
+            SELECT gl.rank_position, u.username, u.firstname, gl.highest_score, gl.highest_level, 
+                   gl.total_coins, gl.total_games_played, gl.achieved_date
+            FROM game_leaderboard gl
+            JOIN users u ON gl.user_id = u.id
+            ORDER BY gl.rank_position ASC
+            LIMIT 20
+        ''')
+        leaders = cursor.fetchall()
+    except mysql.connector.Error as err:
+        print(f"Error: {err}")
+        leaders = []
+    finally:
+        cursor.close()
+        conn.close()
+    
+    return render_template('leaderboard.html', leaders=leaders)
+
+@app.route('/api/game/save', methods=['POST'])
+@login_required
+def save_game_progress():
+    """Save game progress"""
+    if session['usertype'] != 'user':
+        return jsonify({'error': 'Only users can save game progress'}), 403
+    
+    data = request.get_json()
+    conn = get_db_connection()
+    if conn is None:
+        return jsonify({'error': 'Database connection error'}), 500
+    
+    cursor = conn.cursor()
+    try:
+        cursor.execute('''
+            INSERT INTO game_progress (user_id, current_level, current_score, total_jumps, coins_collected)
+            VALUES (%s, %s, %s, %s, %s)
+            ON DUPLICATE KEY UPDATE
+            current_level = VALUES(current_level),
+            current_score = VALUES(current_score),
+            total_jumps = VALUES(total_jumps),
+            coins_collected = VALUES(coins_collected),
+            save_timestamp = CURRENT_TIMESTAMP
+        ''', (
+            session['user_id'],
+            data.get('level', 1),
+            data.get('score', 0),
+            data.get('jumps', 0),
+            data.get('coins', 0)
+        ))
+        conn.commit()
+        return jsonify({'success': True, 'message': 'Game saved'}), 200
+    except mysql.connector.Error as err:
+        return jsonify({'error': str(err)}), 500
+    finally:
+        cursor.close()
+        conn.close()
+
+@app.route('/api/game/load', methods=['GET'])
+@login_required
+def load_game_progress():
+    """Load game progress"""
+    if session['usertype'] != 'user':
+        return jsonify({'error': 'Only users can load game progress'}), 403
+    
+    conn = get_db_connection()
+    if conn is None:
+        return jsonify({'error': 'Database connection error'}), 500
+    
+    cursor = conn.cursor(dictionary=True)
+    try:
+        cursor.execute('SELECT * FROM game_progress WHERE user_id = %s', (session['user_id'],))
+        progress = cursor.fetchone()
+        if progress:
+            return jsonify(progress), 200
+        return jsonify({'level': 1, 'score': 0, 'jumps': 0, 'coins': 0}), 200
+    except mysql.connector.Error as err:
+        return jsonify({'error': str(err)}), 500
+    finally:
+        cursor.close()
+        conn.close()
+
+@app.route('/api/game/session', methods=['POST'])
+@login_required
+def end_game_session():
+    """Record game session"""
+    if session['usertype'] != 'user':
+        return jsonify({'error': 'Only users can record sessions'}), 403
+    
+    data = request.get_json()
+    conn = get_db_connection()
+    if conn is None:
+        return jsonify({'error': 'Database connection error'}), 500
+    
+    cursor = conn.cursor()
+    try:
+        cursor.execute('''
+            INSERT INTO game_sessions (user_id, username, level_reached, score, coins_collected, enemies_defeated, duration_seconds, status)
+            VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
+        ''', (
+            session['user_id'],
+            session['username'],
+            data.get('level', 1),
+            data.get('score', 0),
+            data.get('coins', 0),
+            data.get('enemies', 0),
+            data.get('duration', 0),
+            data.get('status', 'quit')
+        ))
+        conn.commit()
+        
+        # Update leaderboard
+        cursor.execute('''
+            SELECT highest_score FROM game_leaderboard WHERE user_id = %s
+        ''', (session['user_id'],))
+        result = cursor.fetchone()
+        
+        if result and result[0] < data.get('score', 0):
+            cursor.execute('''
+                UPDATE game_leaderboard SET highest_score = %s, highest_level = %s, 
+                total_coins = %s, updated_at = CURRENT_TIMESTAMP
+                WHERE user_id = %s
+            ''', (data.get('score', 0), data.get('level', 1), data.get('coins', 0), session['user_id']))
+        else:
+            cursor.execute('''
+                INSERT INTO game_leaderboard (user_id, username, highest_score, highest_level, total_coins, total_games_played)
+                VALUES (%s, %s, %s, %s, %s, 1)
+                ON DUPLICATE KEY UPDATE total_games_played = total_games_played + 1
+            ''', (session['user_id'], session['username'], data.get('score', 0), data.get('level', 1), data.get('coins', 0)))
+        
+        conn.commit()
+        return jsonify({'success': True, 'message': 'Session recorded'}), 200
+    except mysql.connector.Error as err:
+        return jsonify({'error': str(err)}), 500
     finally:
         cursor.close()
         conn.close()
